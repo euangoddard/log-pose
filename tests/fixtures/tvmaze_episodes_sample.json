@@ -1,0 +1,141 @@
+[
+ {
+  "id": 325270,
+  "url": "https://www.tvmaze.com/episodes/325270/one-piece-1998-special-one-piece-defeat-him-the-pirate-ganzack",
+  "name": "One Piece - Defeat Him! The Pirate Ganzack",
+  "season": 2001,
+  "number": null,
+  "type": "insignificant_special",
+  "airdate": "1998-07-26",
+  "airtime": "14:30",
+  "airstamp": "1998-07-26T05:30:00+00:00",
+  "runtime": 30,
+  "rating": {
+   "average": null
+  },
+  "image": null,
+  "summary": "",
+  "_links": {
+   "self": {
+    "href": "https://api.tvmaze.com/episodes/325270"
+   },
+   "show": {
+    "href": "https://api.tvmaze.com/shows/1505",
+    "name": "One Piece"
+   }
+  }
+ },
+ {
+  "id": 325316,
+  "url": "https://www.tvmaze.com/episodes/325316/one-piece-1999-special-emergency-planning-a-perfect-strategy-for-the-one-piece",
+  "name": "Emergency Planning, A Perfect Strategy for the One Piece",
+  "season": 2001,
+  "number": null,
+  "type": "insignificant_special",
+  "airdate": "1999-12-22",
+  "airtime": "14:30",
+  "airstamp": "1999-12-22T05:30:00+00:00",
+  "runtime": 25,
+  "rating": {
+   "average": 7
+  },
+  "image": null,
+  "summary": "<p>This is the first recapitulation episode, covering the first five episodes with only the difference being that the episode follows the manga storyline and begins with Luffy and Shanks at the bar. Also, in the ending, the current Straw Hats have a small conversation about their goals. The episode released later in a DVD along with a TV Special <i>Adventure in the Ocean's Navel</i>.</p>",
+  "_links": {
+   "self": {
+    "href": "https://api.tvmaze.com/episodes/325316"
+   },
+   "show": {
+    "href": "https://api.tvmaze.com/shows/1505",
+    "name": "One Piece"
+   }
+  }
+ },
+ {
+  "id": 256125,
+  "url": "https://www.tvmaze.com/episodes/256125/one-piece-1999-10-20-im-luffy-the-man-who-will-become-the-pirate-king",
+  "name": "I'm Luffy! The Man Who Will Become the Pirate King!",
+  "season": 1999,
+  "number": 1,
+  "type": "regular",
+  "airdate": "1999-10-20",
+  "airtime": "14:30",
+  "airstamp": "1999-10-20T05:30:00+00:00",
+  "runtime": 25,
+  "rating": {
+   "average": 7.1
+  },
+  "image": {
+   "medium": "https://static.tvmaze.com/uploads/images/medium_landscape/293/734143.jpg",
+   "original": "https://static.tvmaze.com/uploads/images/original_untouched/293/734143.jpg"
+  },
+  "summary": "<p>A band of pirates led by Alvida plundered a ship, only to find a barrel which contains a strange boy named Luffy. Luffy is on a quest to find the legendary treasure \"One Piece\" and he befriends the ship's cabin-boy, Koby, who actually wants to become a marine officer. Luffy defeats Alvida and the two journey on in search of crewmates.</p>",
+  "_links": {
+   "self": {
+    "href": "https://api.tvmaze.com/episodes/256125"
+   },
+   "show": {
+    "href": "https://api.tvmaze.com/shows/1505",
+    "name": "One Piece"
+   }
+  }
+ },
+ {
+  "id": 256126,
+  "url": "https://www.tvmaze.com/episodes/256126/one-piece-1999-11-17-the-great-swordsman-appears-pirate-hunter-roronoa-zoro",
+  "name": "The Great Swordsman Appears! Pirate Hunter Roronoa Zoro",
+  "season": 1999,
+  "number": 2,
+  "type": "regular",
+  "airdate": "1999-11-17",
+  "airtime": "14:30",
+  "airstamp": "1999-11-17T05:30:00+00:00",
+  "runtime": 25,
+  "rating": {
+   "average": 7.7
+  },
+  "image": {
+   "medium": "https://static.tvmaze.com/uploads/images/medium_landscape/293/734144.jpg",
+   "original": "https://static.tvmaze.com/uploads/images/original_untouched/293/734144.jpg"
+  },
+  "summary": "<p>Luffy and Koby arrive at Shell Island, a Marine base. They meet the bounty hunter Roronoa Zoro, held under arrest by the infamous marine, Captain Morgan, and his son Helmeppo.</p>",
+  "_links": {
+   "self": {
+    "href": "https://api.tvmaze.com/episodes/256126"
+   },
+   "show": {
+    "href": "https://api.tvmaze.com/shows/1505",
+    "name": "One Piece"
+   }
+  }
+ },
+ {
+  "id": 256127,
+  "url": "https://www.tvmaze.com/episodes/256127/one-piece-1999-11-24-morgan-versus-luffy-whos-the-mysterious-pretty-girl",
+  "name": "Morgan versus Luffy! Who's the Mysterious Pretty Girl?",
+  "season": 1999,
+  "number": 3,
+  "type": "regular",
+  "airdate": "1999-11-24",
+  "airtime": "14:30",
+  "airstamp": "1999-11-24T05:30:00+00:00",
+  "runtime": 25,
+  "rating": {
+   "average": 7.8
+  },
+  "image": {
+   "medium": "https://static.tvmaze.com/uploads/images/medium_landscape/293/734145.jpg",
+   "original": "https://static.tvmaze.com/uploads/images/original_untouched/293/734145.jpg"
+  },
+  "summary": "<p>Luffy convinces Zoro to join his crew, but they must first defeat Captain Morgan. After freeing the island from Morgan's oppressive rule, Koby is accepted as a marine while the other two continue on their journey.</p>",
+  "_links": {
+   "self": {
+    "href": "https://api.tvmaze.com/episodes/256127"
+   },
+   "show": {
+    "href": "https://api.tvmaze.com/shows/1505",
+    "name": "One Piece"
+   }
+  }
+ }
+]

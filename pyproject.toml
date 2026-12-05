@@ -1,0 +1,18 @@
+[project]
+name = "one-piece-lineage"
+version = "0.1.0"
+description = "Which characters appear in each One Piece anime episode, for visualisation"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "httpx>=0.29.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

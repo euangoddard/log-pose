@@ -1,0 +1,21 @@
+{
+  "name": "log-pose",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Interactive, spoiler-safe timeline of One Piece characters by episode",
+  "type": "module",
+  "scripts": {
+    "data": "cd .. && uv run python -m viz.prepare",
+    "images": "cd .. && uv run python -m viz.make_images",
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "~7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

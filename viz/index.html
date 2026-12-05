@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en" data-theme="strawhat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log Pose · Spoiler-free One Piece character timeline</title>
+<meta name="description" content="Spoiler-free, interactive timeline of every One Piece anime character, episode by episode. Set how far you've watched and see who appears with whom.">
+<meta name="theme-color" content="#0b1830">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="%SITE_URL%/" data-site-url>
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- Open Graph / social previews. %SITE_URL% is filled in at build time (see vite.config.ts). -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Log Pose">
+<meta property="og:title" content="Log Pose · Spoiler-free One Piece character timeline">
+<meta property="og:description" content="Every One Piece anime character, episode by episode. Set how far you've watched and explore who appears with whom, with no spoilers.">
+<meta property="og:url" content="%SITE_URL%/" data-site-url>
+<meta property="og:image" content="%SITE_URL%/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Log Pose: a timeline of One Piece characters across the first 61 episodes, with Luffy highlighted in red.">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Log Pose · Spoiler-free One Piece character timeline">
+<meta name="twitter:description" content="Every One Piece anime character, episode by episode, with no spoilers past where you've watched.">
+<meta name="twitter:image" content="%SITE_URL%/og-image.png">
+<meta name="twitter:image:alt" content="Log Pose: a timeline of One Piece characters across the first 61 episodes, with Luffy highlighted in red.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Log Pose",
+  "url": "%SITE_URL%/",
+  "description": "A spoiler-free, interactive timeline of every One Piece anime character, episode by episode.",
+  "applicationCategory": "EntertainmentApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "image": "%SITE_URL%/og-image.png",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "isBasedOn": [
+    { "@type": "WebSite", "name": "One Piece Wiki", "url": "https://onepiece.fandom.com" },
+    { "@type": "WebSite", "name": "TVmaze", "url": "https://www.tvmaze.com/shows/1505" }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+      <ellipse class="brim" cx="24" cy="31" rx="22" ry="7"/>
+      <path class="crown" d="M10 30 C10 15 16 9 24 9 C32 9 38 15 38 30 Z"/>
+      <path class="band" d="M10.4 25 C14 27.6 34 27.6 37.6 25 L38 30 C34 32.4 14 32.4 10 30 Z"/>
+      <g class="weave" fill="none" stroke-width="1" stroke-linecap="round">
+        <path d="M15 19 C20 17 28 17 33 19"/><path d="M13 23 C19 21 29 21 35 23"/><path d="M6 33 C14 36 34 36 42 33"/>
+      </g>
+    </svg>
+    <div>
+      <h1>Log <span>Pose</span></h1>
+      <p class="sub">Who appears in which One Piece episode</p>
+    </div>
+  </div>
+
+  <div class="search" role="combobox" aria-haspopup="listbox" aria-owns="suggest" aria-expanded="false">
+    <input id="q" type="search" autocomplete="off" spellcheck="false"
+           placeholder="Search characters you've met…  ( / )" aria-label="Search characters" aria-controls="suggest">
+    <ul id="suggest" role="listbox" hidden></ul>
+  </div>
+
+  <div class="controls">
+    <label>Show
+      <select id="minEps" aria-label="Minimum episodes">
+        <option value="1">everyone</option>
+        <option value="2">2+ episodes</option>
+        <option value="5" selected>5+ episodes</option>
+        <option value="10">10+ episodes</option>
+        <option value="25">25+ episodes</option>
+        <option value="50">50+ episodes</option>
+        <option value="100">100+ episodes</option>
+      </select>
+    </label>
+    <label>Order
+      <select id="sort" aria-label="Row order">
+        <option value="debut">by first appearance</option>
+        <option value="count">by episodes</option>
+        <option value="name">by name</option>
+      </select>
+    </label>
+    <label class="toggle" title="Count only in-person appearances (skip flashbacks, fantasies, pictures and silhouettes)">
+      <input id="inPerson" type="checkbox"> in person only
+    </label>
+    <div class="themes" role="radiogroup" aria-label="Colour theme">
+      <button role="radio" class="sw-strawhat" data-theme-choice="strawhat" title="Straw Hat" aria-label="Straw Hat theme"></button>
+      <button role="radio" class="sw-wanted" data-theme-choice="wanted" title="Wanted Poster" aria-label="Wanted Poster theme"></button>
+      <button role="radio" class="sw-marine" data-theme-choice="marine" title="Marine" aria-label="Marine theme"></button>
+      <button role="radio" class="sw-night" data-theme-choice="night" title="Night Sea" aria-label="Night Sea theme"></button>
+    </div>
+    <button id="helpBtn" class="icon" title="How to explore" aria-label="Help">?</button>
+  </div>
+</header>
+
+<noscript>
+  <p class="noscript">Log Pose is an interactive, spoiler-free timeline of every One Piece anime character,
+  episode by episode: set the last episode you've watched, search for a character and see who they appear
+  alongside. It needs JavaScript to run.</p>
+</noscript>
+<main>
+  <section class="stage" aria-label="Character timeline">
+    <canvas id="chart" role="img" aria-label="Timeline: one row per character, one column per episode. The list view in the side panel has the same data as text."></canvas>
+    <div id="tip" class="tip" hidden></div>
+    <div class="zoom">
+      <button data-zoom="in" title="Zoom in (+)" aria-label="Zoom in">+</button>
+      <button data-zoom="out" title="Zoom out (−)" aria-label="Zoom out">−</button>
+      <button data-zoom="fit" title="Show everything (0)" aria-label="Fit all">⤢</button>
+    </div>
+    <div class="legend" aria-label="Legend">
+      <span><i class="m m-present"></i>in person</span>
+      <span><i class="m m-flash"></i>flashback</span>
+      <span><i class="m m-fantasy"></i>fantasy</span>
+      <span><i class="m m-depict"></i>picture / screen</span>
+      <span><i class="m m-obscured"></i>silhouette / voice</span>
+      <span class="sep"></span>
+      <span><i class="m m-focus"></i>selected</span>
+      <span><i class="m m-costar"></i>top co-stars</span>
+    </div>
+  </section>
+
+  <aside class="panel" id="panel">
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="detail" aria-selected="true">Overview</button>
+      <button role="tab" data-tab="list" aria-selected="false">List</button>
+    </nav>
+    <div id="detail" class="tabpane"></div>
+    <div id="list" class="tabpane" hidden></div>
+  </aside>
+</main>
+
+<footer class="cutoff">
+  <div class="cut-label">
+    <span class="eyebrow">Spoiler shield · watched up to</span>
+    <strong id="cutTitle"></strong>
+    <span id="cutSub" class="muted"></span>
+  </div>
+  <div class="cut-track">
+    <button id="cutMinus" class="icon" aria-label="One episode back">‹</button>
+    <div class="range-wrap">
+      <canvas id="strip" aria-hidden="true"></canvas>
+      <input id="cut" type="range" min="1" step="1" aria-label="Last episode watched">
+    </div>
+    <button id="cutPlus" class="icon" aria-label="One more episode">›</button>
+    <input id="cutNum" type="number" min="1" aria-label="Last episode watched (number)">
+  </div>
+  <p class="attrib" id="attrib"></p>
+</footer>
+
+<dialog id="welcome">
+  <form method="dialog">
+    <h2>How far have you watched?</h2>
+    <p>Nothing past this episode is shown: no characters, names, titles or arcs. Change it any time with the slider at the bottom.</p>
+    <label class="big">I've watched up to episode
+      <input id="welcomeNum" type="number" min="1" value="1" required>
+    </label>
+    <div class="quick">
+      <button type="button" data-ep="1">Just starting</button>
+      <button type="button" data-ep="100">100</button>
+      <button type="button" data-ep="400">400</button>
+      <button type="button" data-ep="800">800</button>
+      <button type="button" data-ep="max">I'm caught up</button>
+    </div>
+    <button class="primary" value="ok">Set sail</button>
+  </form>
+</dialog>
+
+<dialog id="help">
+  <form method="dialog">
+    <h2>Exploring the timeline</h2>
+    <ul class="keys">
+      <li><b>Each row</b> is a character; each column is an episode. Rows run in order of first appearance, so the chart reads as a cascade of everyone the crew meets.</li>
+      <li><b>Scroll</b> to move up and down; <b>Shift + scroll</b> to move sideways; <b>drag</b> to pan.</li>
+      <li><b>Ctrl/⌘ + scroll</b> or pinch to zoom; <b>Alt + scroll</b> zooms episodes only.</li>
+      <li><b>Click a row</b> to select that character: their episodes light up the whole chart and their top co-stars glow.</li>
+      <li><b>Click the arc band</b> at the top to zoom into an arc; click an <b>episode number</b> for its cast.</li>
+      <li>Keys: <kbd>/</kbd> search · <kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>0</kbd> fit · arrow keys pan · <kbd>Esc</kbd> deselect.</li>
+      <li>Characters seen only in silhouette or as a voice show as <b>???</b> until they're revealed.</li>
+    </ul>
+    <button class="primary" value="ok">Got it</button>
+  </form>
+</dialog>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
