@@ -1,0 +1,57 @@
+# Build the Log Pose visualisation (viz/) and deploy it to GitHub Pages at https://log-pose.euans.space.
+#
+# The data is committed (viz/public/data.json), so CI needs only Node: no Python and no network crawl.
+# The custom domain is set in the repo's Pages settings (Actions-based Pages ignores CNAME files);
+# canonical/Open Graph URLs come from viz/.env.production.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time; let an in-progress deployment finish rather than cancelling it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: viz
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: viz/package-lock.json
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run build # type-checks (tsc), then vite build into viz/dist
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: viz/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
