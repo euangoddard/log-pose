@@ -63,6 +63,16 @@ npm run dev         # development server with hot reload: http://127.0.0.1:5173/
   contrast. Decorative colour (the header stripe, arc bands and slider) always sits next to a text label.
   Themes are defined only in `src/style.css`.
 
+## Deployment
+
+Every push to `main` deploys to https://log-pose.euans.space through `.github/workflows/deploy.yml`. It runs
+`npm ci`, `npm test` and `npm run build` with Node 24, then publishes `viz/dist` with the official Pages actions.
+You can also start it by hand from the Actions tab.
+
+- **Data:** CI doesn't run Python. Regenerate `public/data.json` locally (`npm run data`) and commit it.
+- **Custom domain:** it's set in the repository's Pages settings, because Actions-based Pages ignores CNAME
+  files. DNS is a Cloudflare record pointing at GitHub Pages.
+
 ## Sharing and search engines
 
 - **Head metadata:** `index.html` has the title, a ~150-character meta description, `theme-color`, Open Graph

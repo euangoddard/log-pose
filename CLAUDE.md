@@ -20,6 +20,8 @@ cd viz && npm run dev         # Vite dev server, http://127.0.0.1:5173/
 cd viz && npm run typecheck && npm test && npm run build
 ```
 
+Pushing to `main` deploys `viz/` to https://log-pose.euans.space (`.github/workflows/deploy.yml`, GitHub Pages).
+
 There's no need to re-fetch to change parsing or matching: edit the code and rerun `build`.
 
 ## Layout
